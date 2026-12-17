@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+/* Fonts are bundled (Latin subset only) so the dashboard works offline. */
+@font-face {
+  font-family: "Plus Jakarta Sans Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url("@fontsource-variable/plus-jakarta-sans/files/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2-variations");
+}
+@font-face {
+  font-family: "JetBrains Mono Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url("@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2") format("woff2-variations");
+}
+
+/* shadcn-style tokens, mapped to Tailwind utilities (bg-card, text-muted-foreground, ...) */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html, body, #root { height: 100%; }
+body { margin: 0; background: #e9ebe9; }
+html.ug-dark body { background: #0a0e0b; }
+
+.ug-root {
+  /* every accent shade is mixed from --ug-a, so Settings › Accent re-tints everything */
+  --ug-950: color-mix(in srgb, var(--ug-a) 46%, #000);
+  --ug-800: color-mix(in srgb, var(--ug-a) 76%, #000);
+  --ug-700: var(--ug-a);
+  --ug-600: color-mix(in oklab, var(--ug-a) 86%, #fff);
+  --ug-400: color-mix(in oklab, var(--ug-a) 60%, #fff);
+  --ug-100: color-mix(in oklab, var(--ug-a) 13%, #fff);
+
+  --background: #e9ebe9; --muted: #f4f5f4; --card: #fdfdfc; --card-foreground: #131a15; --foreground: #131a15;
+  --muted-foreground: #5f6862; --border: #e1e5e2; --ring: var(--ug-600);
+  --ug-faint: #6c756f; --ug-hatch: #8d9a92; --ug-text: var(--ug-800); --ug-mark: var(--ug-700);
+  --ug-strong: var(--ug-950); --ug-line: var(--ug-950); --ug-soft: var(--ug-100);
+  --ug-ok: #1f8a4c; --ug-ok-bg: #e3f5ea;
+  --ug-amber: #a5620a; --ug-amber-bg: #fdf3e2;
+  --ug-rose: #c23b3b; --ug-rose-bg: #fdeceb;
+  --ug-shadow: 0 1px 2px rgb(19 26 21 / .04), 0 8px 24px -12px rgb(19 26 21 / .10);
+  --ug-pop: 0 0 0 1px var(--border), 0 24px 60px -20px rgb(19 26 21 / .35);
+  --ug-deep: color-mix(in srgb, var(--ug-950) 55%, #000);
+  --ug-swirl: color-mix(in srgb, var(--ug-400) 22%, transparent);
+
+  font-family: var(--font-sans);
+  font-size: 15px; line-height: 1.45; color: var(--foreground); background: var(--background);
+  font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; color-scheme: light;
+}
+.ug-root.ug-dark {
+  --background: #0a0e0b; --muted: #111712; --card: #172019; --card-foreground: #e7eee9; --foreground: #e7eee9;
+  --muted-foreground: #9ba69f; --border: #243029; --ug-faint: #8d9891; --ug-hatch: #5f6d65;
+  --ug-text: var(--ug-400); --ug-mark: var(--ug-400);
+  --ug-strong: color-mix(in oklab, var(--ug-400) 38%, #eef4f0);
+  --ug-line: color-mix(in oklab, var(--ug-400) 55%, transparent);
+  --ug-soft: color-mix(in oklab, var(--ug-a) 24%, #172019);
+  --ug-ok: #6fd39a; --ug-ok-bg: rgb(111 211 154 / .12);
+  --ug-amber: #f0b45a; --ug-amber-bg: rgb(240 180 90 / .12);
+  --ug-rose: #f39191; --ug-rose-bg: rgb(243 145 145 / .12);
+  --ug-shadow: 0 1px 2px rgb(0 0 0 / .3), 0 14px 30px -16px rgb(0 0 0 / .7);
+  --ug-pop: 0 0 0 1px var(--border), 0 24px 60px -20px rgb(0 0 0 / .8);
+  color-scheme: dark;
+}
+.ug-root *, .ug-root *::before, .ug-root *::after { box-sizing: border-box; }
+.ug-focus:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--card), 0 0 0 5px var(--ug-600); }
+.ug-focus-in:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--ug-600); }
+.ug-scroll { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--ug-hatch) 55%, transparent) transparent; }
+.ug-noscroll { scrollbar-width: none; } .ug-noscroll::-webkit-scrollbar { display: none; }
+
+.ug-primary { color: #f2f8f4; background: linear-gradient(180deg, var(--ug-700), var(--ug-950)); }
+.ug-primary:hover { background: linear-gradient(180deg, var(--ug-600), var(--ug-800)); }
+.ug-danger { color: #fff5f5; background: linear-gradient(180deg, #d24b4b, #9f2525); }
+.ug-danger:hover { background: linear-gradient(180deg, #df5c5c, #b02c2c); }
+.ug-ghost { color: var(--foreground); background: var(--card); box-shadow: inset 0 0 0 1.5px var(--ug-line); }
+.ug-ghost:hover { background: var(--ug-soft); }
+.ug-chip { box-shadow: inset 0 0 0 1.5px var(--ug-line); }
+.ug-chip:hover { background: var(--ug-soft); }
+
+.ug-hero { color: #f1f8f3; background: linear-gradient(135deg, var(--ug-800) 0%, var(--ug-950) 100%);
+  box-shadow: 0 14px 30px -16px color-mix(in srgb, var(--ug-950) 70%, transparent); }
+.ug-hero::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(90% 80% at 100% 100%, color-mix(in srgb, var(--ug-400) 28%, transparent), transparent 60%); }
+
+.ug-swirl { position: relative; isolation: isolate; overflow: hidden; color: #eef6f1; background: var(--ug-deep); }
+.ug-swirl::before { content: ""; position: absolute; inset: -40%; z-index: -1; background:
+  repeating-radial-gradient(circle at 78% 70%, transparent 0 14px, var(--ug-swirl) 15px 16px),
+  radial-gradient(70% 60% at 85% 85%, var(--ug-700), transparent 70%),
+  radial-gradient(60% 50% at 10% 0%, var(--ug-950), transparent 70%); }
+
+.ug-hatch { background: repeating-linear-gradient(-45deg, var(--ug-hatch) 0 2.4px, transparent 2.4px 8px);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ug-hatch) 35%, transparent); }
+.ug-sw-hatch { background: repeating-linear-gradient(-45deg, var(--ug-hatch) 0 2px, transparent 2px 5px);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ug-hatch) 40%, transparent); }
+
+/* overview grid */
+.ug-grid { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas: "s1 s2" "s3 s4" "at at" "th th" "hl hl" "ac ac" "pp pp"; }
+@media (min-width: 768px) {
+  .ug-grid { gap: 16px; grid-template-areas: "s1 s2" "s3 s4" "at at" "th hl" "ac ac" "pp pp"; }
+}
+@media (min-width: 1280px) {
+  .ug-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-areas:
+    "s1 s1 s1 s2 s2 s2 s3 s3 s3 s4 s4 s4"
+    "at at at at at at at th th th th th"
+    "ac ac ac ac ac ac ac hl hl hl hl hl"
+    "pp pp pp pp pp pp pp pp pp pp pp pp"; }
+}
+
+.ug-board { display: grid; gap: 14px; grid-template-columns: repeat(3, 86%); align-items: start;
+  overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x mandatory; }
+.ug-board > * { scroll-snap-align: start; }
+@media (min-width: 768px) { .ug-board { gap: 16px; grid-template-columns: repeat(3, minmax(240px, 1fr)); } }
+
+.ug-set { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); align-items: start; }
+@media (min-width: 768px) { .ug-set { gap: 16px; grid-template-columns: 220px minmax(0, 1fr); } }
+@media (min-width: 1280px) { .ug-set { grid-template-columns: 260px minmax(0, 1fr); max-width: 1080px; } }
+
+.ug-root mark { background: color-mix(in oklab, var(--ug-a) 25%, transparent); color: inherit; border-radius: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ug-root *, .ug-root *::before, .ug-root *::after { transition-duration: .01ms !important; animation: none !important; }
+}
